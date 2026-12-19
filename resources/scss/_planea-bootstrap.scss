@@ -1,0 +1,454 @@
+/*!
+ * Planea · tema oscuro para Bootstrap 5.3
+ *
+ * Cómo se usa
+ *   1. <html lang="es" data-bs-theme="dark">
+ *   2. Cargar este archivo DESPUÉS de bootstrap.min.css
+ *
+ * Cómo está hecho (documentación oficial)
+ *   - Modo oscuro y data-bs-theme  https://getbootstrap.com/docs/5.3/customize/color-modes/
+ *   - Variables CSS globales       https://getbootstrap.com/docs/5.3/customize/css-variables/
+ *   - Variables de cada botón      https://getbootstrap.com/docs/5.3/components/buttons/#variables
+ *   - Variantes de botón propias   https://getbootstrap.com/docs/5.3/components/buttons/#variables
+ *
+ * Equivalencias paleta Planea -> Bootstrap
+ *   fondo  #1f1e28  fondo principal      bg-body
+ *   paneles    #2E2C33  tarjetas y paneles   bg-body-secondary
+ *   campos     #2e2840  campos de entrada    bg-body-tertiary
+ *   borde      #4a4560  bordes               border (--bs-border-color)
+ *   blanco     #FFFFFF  títulos              text-body-emphasis
+ *   lavanda     #FFF0F5  texto de lectura     text-body
+ *   gris       #BFB1BC  texto secundario     text-body-secondary
+ *   violeta    #FF1E7D  acciones principales text-primary / btn-primary
+ *   neon       #FF4D9C  hover                --pl-brillo
+ *   lavanda       #FF9EC2  iconos y detalles    text-primary-emphasis / .text-suave
+ *   violeta oscuro    #5C1335  estado pulsado       --pl-pulsado
+ *   desactivado     #62565E  estado desactivado   --pl-apagado
+ */
+
+/* ---------- 1. Variables globales ---------- */
+:root,
+[data-bs-theme="dark"] {
+  --pl-acento: #8b5cf6;
+  --pl-brillo: #a47bff;
+  --pl-suave: #c9b5ff;
+  --pl-pulsado: #34205e;
+  --pl-fondo: #1f1e28;
+  --pl-paneles: #292735;
+  --pl-campos: #2e2840;
+  --pl-borde: #4a4560;
+  --pl-suavedo: #f4f0ff;
+  --pl-secundario: #b4aec8;
+  --pl-apagado: #5c5770;
+
+  color-scheme: dark;
+
+  --bs-font-sans-serif: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bs-body-font-family: var(--bs-font-sans-serif);
+  --bs-body-font-size: 0.875rem;
+  --bs-body-line-height: 1.6;
+
+  --bs-body-bg: #1f1e28;
+  --bs-body-bg-rgb: 31, 30, 40;
+  --bs-body-color: #f4f0ff;
+  --bs-body-color-rgb: 255, 240, 245;
+  --bs-emphasis-color: #ffffff;
+  --bs-emphasis-color-rgb: 255, 255, 255;
+  --bs-secondary-color: #b4aec8;
+  --bs-secondary-color-rgb: 191, 177, 188;
+  --bs-secondary-bg: #292735;
+  --bs-secondary-bg-rgb: 41, 39, 53;
+  --bs-tertiary-color: #9b95b3;
+  --bs-tertiary-color-rgb: 168, 154, 165;
+  --bs-tertiary-bg: #2e2840;
+  --bs-tertiary-bg-rgb: 46, 40, 64;
+  --bs-heading-color: #ffffff;
+
+  --bs-primary: #8b5cf6;
+  --bs-primary-rgb: 139, 92, 246;
+  --bs-primary-text-emphasis: #c9b5ff;
+  --bs-primary-bg-subtle: #2a1f4d;
+  --bs-primary-border-subtle: #5b3fa8;
+
+  --bs-link-color: #c9b5ff;
+  --bs-link-color-rgb: 201, 181, 255;
+  --bs-link-hover-color: #a47bff;
+  --bs-link-hover-color-rgb: 164, 123, 255;
+
+  --bs-border-color: #4a4560;
+  --bs-border-color-translucent: rgba(201, 181, 255, 0.16);
+  --bs-code-color: #c9b5ff;
+  --bs-highlight-bg: #34205e;
+  --bs-focus-ring-color: rgba(139, 92, 246, 0.4);
+
+  --bs-border-radius: 0.75rem;
+  --bs-border-radius-sm: 0.5rem;
+  --bs-border-radius-lg: 1rem;
+  --bs-border-radius-xl: 1.25rem;
+  --bs-border-radius-xxl: 1.5rem;
+}
+
+/* ---------- 2. Tipografía ---------- */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.display-1, .display-2, .display-3, .display-4, .display-5, .display-6,
+.navbar-brand, .modal-title, .offcanvas-title, .card-title {
+  font-family: "Poppins", var(--bs-font-sans-serif);
+  font-weight: 600;
+  line-height: 1.2;
+}
+h1, .h1 { font-size: clamp(2rem, 5vw, 2.5rem); }
+h2, .h2 { font-size: clamp(1.625rem, 4vw, 1.875rem); }
+h3, .h3 { font-size: 1.375rem; color: var(--pl-suave); }
+h4, .h4 { font-size: 1.125rem; }
+h5, .h5 { font-size: 1rem; }
+h6, .h6 { font-size: 0.875rem; }
+.lead { font-size: 1.0625rem; color: var(--bs-secondary-color); }
+.text-suave { color: var(--pl-suave) !important; }
+.text-brillo { color: var(--pl-brillo) !important; }
+.text-apagado { color: var(--pl-apagado) !important; }
+.bg-pulsado { background-color: var(--pl-pulsado) !important; }
+.bg-campos { background-color: var(--pl-campos) !important; }
+.border-borde { border-color: var(--pl-borde) !important; }
+a { text-underline-offset: 0.25em; }
+
+/* ---------- 3. Botones (guía: predeterminado, hover, pulsado, desactivado) ---------- */
+.btn {
+  --bs-btn-padding-x: 1.5rem;
+  --bs-btn-padding-y: 0.75rem;
+  --bs-btn-font-size: 0.75rem;
+  --bs-btn-font-weight: 600;
+  --bs-btn-border-radius: 0.75rem;
+  --bs-btn-focus-shadow-rgb: 201, 181, 255;
+  --bs-btn-disabled-opacity: 1;
+}
+.btn-sm { --bs-btn-padding-x: 1rem; --bs-btn-padding-y: 0.5rem; --bs-btn-font-size: 0.75rem; --bs-btn-border-radius: 0.625rem; }
+.btn-lg { --bs-btn-padding-x: 2rem; --bs-btn-padding-y: 1rem; --bs-btn-font-size: 0.875rem; --bs-btn-border-radius: 0.875rem; }
+
+.btn-primary {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: #8b5cf6;
+  --bs-btn-border-color: #8b5cf6;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #a47bff;
+  --bs-btn-hover-border-color: #a47bff;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #34205e;
+  --bs-btn-active-border-color: #8b5cf6;
+  --bs-btn-active-shadow: none;
+  --bs-btn-disabled-color: #5c5770;
+  --bs-btn-disabled-bg: #292735;
+  --bs-btn-disabled-border-color: #292735;
+}
+.btn-outline-primary {
+  --bs-btn-color: #f4f0ff;
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: #4a4560;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-hover-border-color: #a47bff;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #34205e;
+  --bs-btn-active-border-color: #8b5cf6;
+  --bs-btn-active-shadow: none;
+  --bs-btn-disabled-color: #5c5770;
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: #4a4560;
+}
+.btn-secondary {
+  --bs-btn-color: #f4f0ff;
+  --bs-btn-bg: #2e2840;
+  --bs-btn-border-color: #4a4560;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #3a3354;
+  --bs-btn-hover-border-color: #a47bff;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #34205e;
+  --bs-btn-active-border-color: #8b5cf6;
+  --bs-btn-disabled-color: #5c5770;
+  --bs-btn-disabled-bg: #292735;
+  --bs-btn-disabled-border-color: #4a4560;
+}
+.btn-link {
+  --bs-btn-color: #c9b5ff;
+  --bs-btn-hover-color: #a47bff;
+  --bs-btn-active-color: #8b5cf6;
+  --bs-btn-disabled-color: #5c5770;
+  --bs-btn-font-weight: 600;
+  --bs-btn-padding-x: 0.25rem;
+}
+.btn-close { --bs-btn-close-focus-shadow: 0 0 0 0.25rem rgba(139, 92, 246, 0.4); }
+
+/* ---------- 4. Formularios (guía: vacío, con foco, relleno, deshabilitado) ---------- */
+.form-label { font-weight: 600; font-size: 0.875rem; color: #fff; margin-bottom: 0.5rem; }
+.form-control, .form-select {
+  background-color: #2e2840;
+  border-color: #4a4560;
+  color: #f4f0ff;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  border-radius: 0.75rem;
+}
+.form-control-sm, .form-select-sm { padding: 0.5rem 0.75rem; font-size: 0.8125rem; border-radius: 0.625rem; }
+.form-control-lg, .form-select-lg { padding: 1rem 1.25rem; font-size: 1rem; border-radius: 0.875rem; }
+.form-control::placeholder { color: #b4aec8; opacity: 0.7; }
+.form-control:focus, .form-select:focus {
+  background-color: #2e2840;
+  color: #ffffff;
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 0.25rem rgba(139, 92, 246, 0.4);
+}
+.form-control:disabled, .form-select:disabled, .form-control[readonly] {
+  background-color: #1f1e28;
+  color: #5c5770;
+  border-color: #4a4560;
+  opacity: 1;
+}
+.form-text { color: var(--bs-secondary-color); }
+.form-check-input { background-color: #2e2840; border-color: #4a4560; }
+.form-check-input:checked { background-color: #8b5cf6; border-color: #8b5cf6; }
+.form-check-input[type="checkbox"]:indeterminate { background-color: #8b5cf6; border-color: #8b5cf6; }
+.form-check-input:focus { border-color: #8b5cf6; box-shadow: 0 0 0 0.25rem rgba(139, 92, 246, 0.4); }
+.form-check-input:disabled { background-color: #1f1e28; border-color: #4a4560; opacity: 0.6; }
+.form-switch .form-check-input:focus:not(:checked) { --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23ff9ec2'/%3e%3c/svg%3e"); }
+.form-range::-webkit-slider-runnable-track { background-color: #4a4560; }
+.form-range::-moz-range-track { background-color: #4a4560; }
+.form-range::-webkit-slider-thumb { background-color: #8b5cf6; }
+.form-range::-moz-range-thumb { background-color: #8b5cf6; }
+.form-range:focus::-webkit-slider-thumb { box-shadow: 0 0 0 1px #1f1e28, 0 0 0 0.25rem rgba(139, 92, 246, 0.4); }
+.input-group-text { background-color: #292735; border-color: #4a4560; color: #b4aec8; }
+.form-floating > label { color: #b4aec8; padding: 1rem; }
+.form-floating > .form-control, .form-floating > .form-select { padding: 1.625rem 1rem 0.625rem; height: calc(3.5rem + 2px); }
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label,
+.form-floating > .form-select ~ label { color: #c9b5ff; }
+.form-control::file-selector-button { background-color: #3a3354; color: #f4f0ff; }
+.form-control:hover:not(:disabled):not([readonly])::file-selector-button { background-color: #4a4560; }
+
+/* ---------- 5. Tarjetas, listas y superficies ---------- */
+.card {
+  --bs-card-bg: #292735;
+  --bs-card-border-color: #4a4560;
+  --bs-card-border-radius: 1rem;
+  --bs-card-inner-border-radius: calc(1rem - 1px);
+  --bs-card-cap-bg: rgba(201, 181, 255, 0.04);
+  --bs-card-cap-color: #ffffff;
+  --bs-card-color: #f4f0ff;
+  --bs-card-title-color: #ffffff;
+  --bs-card-subtitle-color: #b4aec8;
+  --bs-card-spacer-y: 1.25rem;
+  --bs-card-spacer-x: 1.25rem;
+}
+a.card { text-decoration: none; transition: border-color 0.15s ease, transform 0.15s ease; }
+a.card:hover { border-color: #a47bff; }
+.list-group {
+  --bs-list-group-bg: #292735;
+  --bs-list-group-color: #f4f0ff;
+  --bs-list-group-border-color: #4a4560;
+  --bs-list-group-border-radius: 1rem;
+  --bs-list-group-action-color: #f4f0ff;
+  --bs-list-group-action-hover-color: #ffffff;
+  --bs-list-group-action-hover-bg: #2e2840;
+  --bs-list-group-action-active-color: #ffffff;
+  --bs-list-group-action-active-bg: #34205e;
+  --bs-list-group-active-color: #ffffff;
+  --bs-list-group-active-bg: #8b5cf6;
+  --bs-list-group-active-border-color: #8b5cf6;
+  --bs-list-group-disabled-color: #5c5770;
+  --bs-list-group-disabled-bg: #1f1e28;
+}
+.table {
+  --bs-table-color: #f4f0ff;
+  --bs-table-bg: transparent;
+  --bs-table-border-color: #4a4560;
+  --bs-table-striped-color: #f4f0ff;
+  --bs-table-striped-bg: rgba(201, 181, 255, 0.045);
+  --bs-table-hover-color: #ffffff;
+  --bs-table-hover-bg: rgba(201, 181, 255, 0.09);
+  --bs-table-active-color: #ffffff;
+  --bs-table-active-bg: rgba(139, 92, 246, 0.14);
+}
+.table > :not(caption) > * > * { padding: 0.75rem 1rem; }
+.table thead th { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: #c9b5ff; font-weight: 700; }
+.accordion {
+  --bs-accordion-color: #f4f0ff;
+  --bs-accordion-bg: #292735;
+  --bs-accordion-border-color: #4a4560;
+  --bs-accordion-border-radius: 1rem;
+  --bs-accordion-inner-border-radius: calc(1rem - 1px);
+  --bs-accordion-btn-color: #ffffff;
+  --bs-accordion-btn-bg: #292735;
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgba(139, 92, 246, 0.4);
+  --bs-accordion-active-color: #c9b5ff;
+  --bs-accordion-active-bg: #2e2840;
+}
+.accordion-button { font-family: "Poppins", var(--bs-font-sans-serif); font-weight: 600; font-size: 0.9375rem; }
+.progress {
+  --bs-progress-height: 0.625rem;
+  --bs-progress-bg: #2e2840;
+  --bs-progress-border-radius: 999px;
+  --bs-progress-bar-bg: #8b5cf6;
+  --bs-progress-font-size: 0.625rem;
+}
+.badge { --bs-badge-font-weight: 600; --bs-badge-padding-x: 0.65em; --bs-badge-padding-y: 0.4em; }
+
+/* ---------- 6. Navegación ---------- */
+.navbar {
+  --bs-navbar-color: #b4aec8;
+  --bs-navbar-hover-color: #ffffff;
+  --bs-navbar-disabled-color: #5c5770;
+  --bs-navbar-active-color: #c9b5ff;
+  --bs-navbar-brand-color: #ffffff;
+  --bs-navbar-brand-hover-color: #ffffff;
+  --bs-navbar-toggler-border-color: #4a4560;
+  --bs-navbar-toggler-focus-width: 0.25rem;
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 240, 245, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+.navbar .nav-link { font-weight: 600; font-size: 0.875rem; border-radius: 0.625rem; }
+.navbar .nav-link.active { color: var(--bs-navbar-active-color); }
+.nav {
+  --bs-nav-link-color: #b4aec8;
+  --bs-nav-link-hover-color: #ffffff;
+  --bs-nav-link-disabled-color: #5c5770;
+  --bs-nav-link-font-weight: 600;
+}
+.nav-tabs {
+  --bs-nav-tabs-border-color: #4a4560;
+  --bs-nav-tabs-border-radius: 0.75rem;
+  --bs-nav-tabs-link-hover-border-color: #4a4560 #4a4560 #4a4560;
+  --bs-nav-tabs-link-active-color: #ffffff;
+  --bs-nav-tabs-link-active-bg: #1f1e28;
+  --bs-nav-tabs-link-active-border-color: #4a4560 #4a4560 #1f1e28;
+}
+.nav-pills {
+  --bs-nav-pills-border-radius: 999px;
+  --bs-nav-pills-link-active-color: #ffffff;
+  --bs-nav-pills-link-active-bg: #8b5cf6;
+}
+.nav-underline { --bs-nav-underline-link-active-color: #c9b5ff; --bs-nav-underline-border-width: 2px; }
+.nav-underline .nav-link.active { border-bottom-color: #8b5cf6; }
+.breadcrumb { --bs-breadcrumb-divider-color: #5c5770; --bs-breadcrumb-item-active-color: #b4aec8; --bs-breadcrumb-font-size: 0.8125rem; }
+.pagination {
+  --bs-pagination-color: #f4f0ff;
+  --bs-pagination-bg: #292735;
+  --bs-pagination-border-color: #4a4560;
+  --bs-pagination-border-radius: 0.75rem;
+  --bs-pagination-hover-color: #ffffff;
+  --bs-pagination-hover-bg: #2e2840;
+  --bs-pagination-hover-border-color: #a47bff;
+  --bs-pagination-focus-color: #ffffff;
+  --bs-pagination-focus-bg: #2e2840;
+  --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(139, 92, 246, 0.4);
+  --bs-pagination-active-color: #ffffff;
+  --bs-pagination-active-bg: #8b5cf6;
+  --bs-pagination-active-border-color: #8b5cf6;
+  --bs-pagination-disabled-color: #5c5770;
+  --bs-pagination-disabled-bg: #1f1e28;
+  --bs-pagination-disabled-border-color: #4a4560;
+}
+
+/* ---------- 7. Capas: desplegables, modales, avisos ---------- */
+.dropdown-menu {
+  --bs-dropdown-bg: #292735;
+  --bs-dropdown-color: #f4f0ff;
+  --bs-dropdown-border-color: #4a4560;
+  --bs-dropdown-border-radius: 0.75rem;
+  --bs-dropdown-divider-bg: #4a4560;
+  --bs-dropdown-link-color: #f4f0ff;
+  --bs-dropdown-link-hover-color: #ffffff;
+  --bs-dropdown-link-hover-bg: #2e2840;
+  --bs-dropdown-link-active-color: #ffffff;
+  --bs-dropdown-link-active-bg: #8b5cf6;
+  --bs-dropdown-link-disabled-color: #5c5770;
+  --bs-dropdown-header-color: #b4aec8;
+  --bs-dropdown-font-size: 0.875rem;
+}
+.modal {
+  --bs-modal-bg: #292735;
+  --bs-modal-color: #f4f0ff;
+  --bs-modal-border-color: #4a4560;
+  --bs-modal-border-radius: 1rem;
+  --bs-modal-inner-border-radius: calc(1rem - 1px);
+  --bs-modal-header-border-color: #4a4560;
+  --bs-modal-footer-border-color: #4a4560;
+}
+.modal-backdrop { --bs-backdrop-bg: #000000; --bs-backdrop-opacity: 0.7; }
+.offcanvas { --bs-offcanvas-bg: #292735; --bs-offcanvas-color: #f4f0ff; --bs-offcanvas-border-color: #4a4560; }
+.toast {
+  --bs-toast-bg: #292735;
+  --bs-toast-color: #f4f0ff;
+  --bs-toast-border-color: #4a4560;
+  --bs-toast-border-radius: 0.75rem;
+  --bs-toast-header-color: #b4aec8;
+  --bs-toast-header-bg: #2e2840;
+  --bs-toast-header-border-color: #4a4560;
+}
+.popover {
+  --bs-popover-bg: #292735;
+  --bs-popover-border-color: #4a4560;
+  --bs-popover-border-radius: 0.75rem;
+  --bs-popover-header-bg: #2e2840;
+  --bs-popover-header-color: #ffffff;
+  --bs-popover-body-color: #f4f0ff;
+}
+.tooltip { --bs-tooltip-bg: #ffffff; --bs-tooltip-color: #1f1e28; --bs-tooltip-border-radius: 0.5rem; }
+.alert { --bs-alert-border-radius: 0.75rem; --bs-alert-padding-y: 0.875rem; --bs-alert-padding-x: 1rem; }
+/* Avisos de la guía: informativo (campos) e importante (violeta oscuro con borde violeta) */
+.alert-planea {
+  --bs-alert-color: #f4f0ff;
+  --bs-alert-bg: #2e2840;
+  --bs-alert-border-color: #4a4560;
+  --bs-alert-link-color: #c9b5ff;
+}
+.alert-planea-strong {
+  --bs-alert-color: #ffffff;
+  --bs-alert-bg: #34205e;
+  --bs-alert-border-color: #8b5cf6;
+  --bs-alert-link-color: #c9b5ff;
+}
+
+/* ---------- 8. Componentes propios de Planea (prefijo pl-) ---------- */
+.ratio-3x1 { --bs-aspect-ratio: 33.3333%; }
+.pl-icon { font-size: 30px; line-height: 1; color: var(--pl-suave); }
+.pl-accent { color: var(--pl-acento); }
+.pl-eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pl-suave); }
+.pl-chip {
+  --pl-chip-border: #4a4560; --pl-chip-color: #f4f0ff;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.5rem 1rem; border-radius: 999px;
+  border: 1px solid var(--pl-chip-border); background: transparent; color: var(--pl-chip-color);
+  font-size: 0.75rem; font-weight: 600; line-height: 1.2; text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.pl-chip:hover { border-color: #a47bff; color: #ffffff; }
+.pl-chip.active, .pl-chip[aria-pressed="true"] { background: #8b5cf6; border-color: #8b5cf6; color: #ffffff; }
+.pl-chip:focus-visible { outline: 0; box-shadow: 0 0 0 0.25rem rgba(201, 181, 255, 0.45); }
+.pl-location {
+  display: inline-flex; align-items: center; gap: 0.375rem;
+  padding: 0.25rem 0.75rem; border-radius: 999px;
+  border: 1px solid rgba(201, 181, 255, 0.4); background: rgba(52, 32, 94, 0.4);
+  color: var(--pl-suave); font-size: 0.75rem; font-weight: 600;
+}
+.pl-day {
+  display: flex; flex-direction: column; align-items: center; gap: 0.125rem;
+  width: 100%; padding: 0.75rem 0; border: 0; border-radius: 0.75rem;
+  background: #2e2840; color: #f4f0ff; font-size: 0.6875rem; font-weight: 400;
+  transition: background-color 0.15s ease;
+}
+.pl-day strong { font-family: "Poppins", var(--bs-font-sans-serif); font-size: 1.125rem; font-weight: 600; line-height: 1.2; }
+.pl-day:hover { background: #4a4560; }
+.pl-day.active { background: #8b5cf6; color: #ffffff; }
+.pl-day:focus-visible { outline: 0; box-shadow: 0 0 0 0.25rem rgba(201, 181, 255, 0.45); }
+.pl-stat-number { font-family: "Poppins", var(--bs-font-sans-serif); font-size: 2.5rem; font-weight: 600; line-height: 1; color: #ffffff; }
+.pl-stat-label { margin-top: 0.5rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pl-secundario); }
+
+/* ---------- 9. Pantallas de acceso (Breeze) ---------- */
+.pl-auth-aside {
+  background:
+    radial-gradient(60rem 30rem at 0% 0%, rgba(139, 92, 246, 0.35), transparent 60%),
+    radial-gradient(40rem 30rem at 100% 100%, rgba(52, 32, 94, 0.9), transparent 70%),
+    #1f1e28;
+  border-right: 1px solid #4a4560;
+}
+.pl-auth-card { max-width: 26rem; }
+.pl-auth-logo { width: 3rem; height: 3rem; }
