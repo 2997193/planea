@@ -1,0 +1,2 @@
+# Los .bat de Windows necesitan saltos de linea CRLF aunque se clone con autocrlf=input
+*.bat text eol=crlf
